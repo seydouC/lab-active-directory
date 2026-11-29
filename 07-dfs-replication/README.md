@@ -18,13 +18,22 @@
 - DFS-R réplique les permissions NTFS, mais pas les permissions de partage.
 
 ### Captures
-![Espace de noms créé](captures/02-namespace-cree.png)
-![Deux serveurs d'espaces de noms](captures/03-serveurs-espaces-de-noms.png)
-![Deux cibles actives](captures/16-deux-cibles-actives.png)
-![Récapitulatif du groupe de réplication](captures/14-recapitulatif-groupe-replication.png)
-![Groupe de réplication créé](captures/15-groupe-replication-cree.png)
-![Contenu répliqué sur SRV-AD-02](captures/17-ad-02-sous-dossiers.png)
-![INFORMATIQUE accessible](captures/22-client-informatique-ok.png)
-![COMPTABILITE refusé](captures/23-client-comptabilite-refuse.png)
-![SRV-AD-01 éteint](captures/24-srv-ad-01-eteint.png)
-![INFORMATIQUE accessible, SRV-AD-01 éteint](captures/25-client-informatique-ad-01-eteint.png)
+![Espace de noms créé](02-namespace-cree.png)
+
+![Deux serveurs d'espaces de noms](03-serveurs-espaces-de-noms.png)
+
+![Deux cibles actives](16-deux-cibles-actives.png)
+
+![Récapitulatif du groupe de réplication](14-recapitulatif-groupe-replication.png)
+
+![Groupe de réplication créé](15-groupe-replication-cree.png)
+
+![Contenu répliqué sur SRV-AD-02](17-ad-02-sous-dossiers.png)
+
+![INFORMATIQUE accessible](22-client-informatique-ok.png)
+
+![COMPTABILITE refusé](23-client-comptabilite-refuse.png)
+
+![SRV-AD-01 éteint](24-srv-ad-01-eteint.png)
+
+![INFORMATIQUE accessible, SRV-AD-01 éteint](25-client-informatique-ad-01-eteint.png)
