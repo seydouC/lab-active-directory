@@ -76,7 +76,11 @@ J'ai ajouté un second contrôleur (`SRV-AD-02`) au domaine : l'annuaire a été
 
 ### Les rôles FSMO et le DHCP en basculement
 
-J'ai transféré les cinq rôles FSMO de l'annuaire vers `SRV-AD-02`, puis installé le DHCP sur ce serveur et configuré un basculement en équilibrage de charge entre les deux. Avec `SRV-AD-01` éteint, le client a obtenu son adresse auprès de `SRV-AD-02`. Il reste le dossier partagé, qui n'existe que sur `SRV-AD-01`. [Voir le détail et les captures](06-redondance-fsmo-dhcp/README.md)
+J'ai transféré les cinq rôles FSMO de l'annuaire vers `SRV-AD-02`, puis installé le DHCP sur ce serveur et configuré un basculement en équilibrage de charge entre les deux. Avec `SRV-AD-01` éteint, le client a obtenu son adresse auprès de `SRV-AD-02`. Il restait le dossier partagé, qui n'existe que sur `SRV-AD-01`. [Voir le détail et les captures](06-redondance-fsmo-dhcp/README.md)
+
+### Le dossier partagé disponible sur les deux serveurs (DFS)
+
+J'ai créé un espace de noms DFS de domaine, `\\meyes.local\partage-dfs`, hébergé sur `SRV-AD-01` et `SRV-AD-02`, avec un dossier `partage` qui a deux cibles : `\\SRV-AD-01\partage` et `\\SRV-AD-02\partage`. Un groupe de réplication DFS-R garde les deux copies synchronisées. Depuis le client, les permissions par service s'appliquent toujours, et avec `SRV-AD-01` éteint le dossier INFORMATIQUE restait accessible. [Voir le détail et les captures](07-dfs-replication/README.md)
 
 ## Les galères, et comment je m'en suis sorti
 
@@ -87,6 +91,7 @@ Ce lab n'a pas été une ligne droite, et je trouve que c'est important de le mo
 - **Un utilisateur du domaine n'arrivait pas à se connecter**, malgré le bon mot de passe. En fait, je tapais son prénom au lieu de son véritable identifiant de connexion (`ibrahim` au lieu de `ibrahim.coulibaly`). `Get-ADUser -Filter * | Select Name, SamAccountName` m'a permis de vérifier les vrais identifiants.
 - **Le client perdait l'accès au partage, et son horloge était décalée.** Pendant les tests du dossier partagé, le client perdait par moments l'accès à `\\SRV-AD-01\partage`. Son heure était en retard sur celle du serveur (au point d'afficher un bail DHCP daté de 1890), et `w32tm /resync` échouait. Le service de temps du serveur tournait, mais sa source était sa propre horloge (`Local CMOS Clock`), faute de source externe dans le lab. J'ai réglé l'heure du client à la main, renouvelé le bail avec `ipconfig /release` puis `/renew`, et les coupures ont cessé. Dans un domaine, un écart de plus de 5 minutes entre deux machines peut gêner l'authentification, ce qui est probablement lié. [Détail dans le rapport du dossier partagé](04-dossier-partage/README.md)
 - **Le test de panne a d'abord échoué.** Avec le premier contrôleur éteint, un compte neuf n'arrivait pas à ouvrir de session (« votre domaine n'est pas disponible »). En vérifiant étape par étape (DNS du deuxième serveur, ports, configuration du client), j'ai vu que le client avait perdu son adresse : le DHCP du lab ne tourne que sur le premier serveur. Avec une adresse fixe, le test a réussi, et j'ai noté la suite : un DHCP en basculement. [Détail dans le rapport du deuxième contrôleur](05-deuxieme-controleur/README.md)
+- **Le test de panne du DFS a d'abord réussi, puis le client n'a plus pu ouvrir le partage.** Avec le premier contrôleur éteint, le dossier INFORMATIQUE restait accessible par `\\meyes.local\partage-dfs\partage`. Un second essai a échoué avec « Windows ne peut pas accéder » : `ipconfig /all` montrait une adresse en `169.254.x.x`, donc aucune réponse du DHCP. `Get-DhcpServerv4Failover` sur SRV-AD-02 indiquait l'état `CommunicationInterrupted` avec `AutoStateTransition : False` : tant que l'autre serveur est éteint, SRV-AD-02 ne sert que la moitié des clients. Le changement de ce réglage a échoué avec l'erreur 1722 (serveur RPC indisponible), parce que le partenaire était éteint. La suite : activer la transition automatique d'état du basculement DHCP.
 
 ## Et après ?
 
@@ -99,7 +104,7 @@ Ce lab continue d'évoluer, je mets ce dépôt à jour au fur et à mesure :
 - [x] Tester la tolérance de panne : éteindre un contrôleur et vérifier que le domaine continue de fonctionner
 - [x] Transférer les rôles FSMO vers le deuxième contrôleur
 - [x] Mettre le DHCP en basculement entre les deux serveurs
-- [ ] Rendre le dossier partagé disponible sur les deux serveurs (DFS)
+- [x] Rendre le dossier partagé disponible sur les deux serveurs (DFS)
 - [ ] Mettre en place la sauvegarde et la restauration
 - [ ] Simuler des pannes et les dépanner
 - [ ] Centraliser et analyser les journaux de sécurité avec un SIEM
@@ -110,4 +115,4 @@ Ce lab continue d'évoluer, je mets ce dépôt à jour au fur et à mesure :
 
 ## Compétences pratiquées
 
-`Active Directory` `Windows Server` `GPO` `DNS` `DHCP` `Groupes de sécurité` `Permissions NTFS` `Contrôleur de domaine` `Réplication Active Directory` `FSMO` `DHCP en basculement` `Journaux de sécurité Windows` `VirtualBox` `Administration réseau` `Dépannage système`
+`Active Directory` `Windows Server` `GPO` `DNS` `DHCP` `Groupes de sécurité` `Permissions NTFS` `Contrôleur de domaine` `Réplication Active Directory` `FSMO` `DHCP en basculement` `DFS` `Réplication DFS` `Journaux de sécurité Windows` `VirtualBox` `Administration réseau` `Dépannage système`
