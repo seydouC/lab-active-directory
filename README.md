@@ -105,7 +105,7 @@ Ce lab continue d'évoluer, je mets ce dépôt à jour au fur et à mesure :
 - [x] Transférer les rôles FSMO vers le deuxième contrôleur
 - [x] Mettre le DHCP en basculement entre les deux serveurs
 - [x] Rendre le dossier partagé disponible sur les deux serveurs (DFS)
-- [ ] Mettre en place la sauvegarde et la restauration
+- [x] Mettre en place la sauvegarde et la restauration
 - [ ] Simuler des pannes et les dépanner
 - [ ] Centraliser et analyser les journaux de sécurité avec un SIEM
 - [ ] Ajouter une VM Kali Linux isolée pour observer comment un domaine AD peut être énuméré (BloodHound)
