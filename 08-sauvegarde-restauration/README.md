@@ -50,5 +50,39 @@ Get-Service kdc
 ```
 ![KDC Running](07-kdc-running.png)
 
-### Reste à traiter
-Réplication SRV-AD-02 → SRV-AD-01 en échec (panne préexistante) — étape suivante.
+### Panne de réplication détectée et corrigée
+En revérifiant l'état du lab après la restauration, la commande suivante sur 
+SRV-AD-02 a révélé un problème de réplication :
+
+```powershell
+repadmin /showrepl
+```
+
+![Erreur de réplication DNS](08-replication-erreur.png)
+
+```
+Dernière erreur : 8524 (0x214c) : Échec de l'opération DSA en raison 
+d'une défaillance de la recherche DNS.
+```
+
+**Cause probable :** les deux redémarrages de SRV-AD-01 en mode DSRM (nécessaires 
+pour la restauration faisant autorité) ont interrompu temporairement le service 
+d'annuaire, ce qui a empêché la réplication de se terminer correctement à ce 
+moment-là.
+
+**Diagnostic :**
+- `ipconfig /all` sur SRV-AD-02 : configuration DNS correcte (serveur primaire 
+  SRV-AD-01, secondaire lui-même).
+- Zone `_msdcs.meyes.local` présente et intégrée à l'annuaire, enregistrements 
+  SRV et alias CNAME du contrôleur présents et à jour.
+
+→ Le DNS n'était donc pas réellement en cause : l'erreur était une trace laissée 
+  par les redémarrages DSRM, jamais nettoyée faute d'une synchronisation forcée 
+  depuis.
+
+**Résolution :**
+```powershell
+repadmin /syncall /AdeP
+```
+
+![Réplication corrigée](09-replication-corrigee.png)
