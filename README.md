@@ -115,4 +115,4 @@ Ce lab continue d'évoluer, je mets ce dépôt à jour au fur et à mesure :
 
 ## Compétences pratiquées
 
-`Active Directory` `Windows Server` `GPO` `DNS` `DHCP` `Groupes de sécurité` `Permissions NTFS` `Contrôleur de domaine` `Réplication Active Directory` `FSMO` `DHCP en basculement` `DFS` `Réplication DFS` `Journaux de sécurité Windows` `VirtualBox` `Administration réseau` `Dépannage système`
+`Active Directory` `Windows Server` `GPO` `DNS` `DHCP` `Groupes de sécurité` `Permissions NTFS` `Contrôleur de domaine` `Réplication Active Directory` `FSMO` `DHCP en basculement` `DFS` `Réplication DFS` `Journaux de sécurité Windows` `VirtualBox` `Administration réseau` `Dépannage système` `Sauvegarde et restauration (wbadmin)` `Diagnostic de réplication (repadmin, DNS)`
